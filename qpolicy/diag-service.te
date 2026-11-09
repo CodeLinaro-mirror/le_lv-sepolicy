@@ -123,3 +123,6 @@ pilrm_use_lrm_run_dir(diag_service_t)
 files_runtime_file(diag_service_run_t)
 files_pid_filetrans(diag_service_t, diag_service_run_t, sock_file)
 manage_sock_files_pattern(diag_service_t, diag_service_run_t, diag_service_run_t)
+
+# /var/log/qlf_dumps - QLF client init stats the dump dir and creates its client subdir
+qdssservice_manage_var_dumps(diag_service_t)
