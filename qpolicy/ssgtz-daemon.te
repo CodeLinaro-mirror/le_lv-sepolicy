@@ -11,7 +11,7 @@ init_daemon_domain(ssgtz_daemon_t, ssgtz_daemon_exec_t)
 
 # self
 allow ssgtz_daemon_t self:unix_dgram_socket { create connect write getopt setopt };
-allow ssgtz_daemon_t self:process { setrlimit setsched };
+allow ssgtz_daemon_t self:process { setrlimit setsched signal };
 allow ssgtz_daemon_t self:capability { sys_resource kill net_admin sys_ptrace setgid setuid sys_rawio setpcap};
 allow ssgtz_daemon_t self:capability2 { block_suspend };
 
@@ -28,7 +28,6 @@ dev_rw_kiumd_dev(ssgtz_daemon_t)
 
 # rw /dev/dma_heap/*
 dev_rw_dma_dev(ssgtz_daemon_t)
-
 
 # /dev/smcinvoke
 dev_rw_smcinvoke_dev(ssgtz_daemon_t)
@@ -75,11 +74,23 @@ kernel_mounton_unlabeled_dirs(ssgtz_daemon_t)
 # search root directory
 files_list_default(ssgtz_daemon_t)
 
+# read /etc/ta_config.json and other etc files
+files_read_etc_files(ssgtz_daemon_t)
+
 # The daemon registers with the safety monitor over the shared LRM run
 # directory, creating its own endpoint directly under /run:
 #   avc: denied { create } name="..." tclass=sock_file
 #     scontext=...:ssgtz_daemon_t tcontext=...:var_run_t
 pilrm_use_lrm_run_dir(ssgtz_daemon_t)
+
+# use fd of the kernel library file
+kernel_use_fds(ssgtz_daemon_t)
+
+# libtaautoload library - only used by ssgtz_daemon_t
+type libtaautoload_lib_t;
+files_type(libtaautoload_lib_t)
+fs_associate(libtaautoload_lib_t)
+libtaautoload_mmap_lib_files(ssgtz_daemon_t)
 
 # ssgtz-daemon creates its socket directly under /run (var_run_t);
 # transition it to its own dedicated type instead of the shared

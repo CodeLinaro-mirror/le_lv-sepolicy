@@ -2,3 +2,5 @@
 # SPDX-License-Identifier: BSD-3-Clause-Clear
 
 /usr/bin/ssgtzd               --      gen_context(system_u:object_r:ssgtz_daemon_exec_t,s0)
+/usr/lib/libtaautoload\.so.*          --      gen_context(system_u:object_r:libtaautoload_lib_t,s0)
+/uni/hgy/usr/lib/libtaautoload\.so.*  --      gen_context(system_u:object_r:libtaautoload_lib_t,s0)
