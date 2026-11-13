@@ -61,6 +61,10 @@ allow fastrpc_rm_t initrc_t:unix_dgram_socket sendto;
 # /persist
 files_list_default_dirs(fastrpc_rm_t)
 
+# /persist/fastrpc_rpc_timeout.debug — RPC-timeout watchdog config file, read
+# at fastrpc-rm startup and re-read via inotify on the /persist directory.
+files_read_var_files(fastrpc_rm_t)
+
 # /tmp/lrmc_log_(pid).txt
 files_tmp_file(fastrpc_rm_tmp_t)
 files_tmp_filetrans(fastrpc_rm_t, fastrpc_rm_tmp_t, { dir file })
