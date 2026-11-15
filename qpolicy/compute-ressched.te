@@ -20,12 +20,16 @@ compressch_read_etc_files(compressch_t)
 files_tmpfs_file(compressch_tmpfs_t)
 fs_tmpfs_filetrans(compressch_t, compressch_tmpfs_t, { dir file })
 compressch_create_tmpfs_files(compressch_t)
+compressch_create_tmpfs_dirs(compressch_t)
 compressch_mmap_rw_tmpfs_files(compressch_t)
 compressch_setattr_tmpfs_files(compressch_t)
-allow compressch_t compressch_tmpfs_t:file unlink;
+allow compressch_t compressch_tmpfs_t:file { unlink lock };
+allow compressch_t compressch_tmpfs_t:dir read;
+fs_getattr_tmpfs(compressch_t)
 
 init_rw_script_stream_sockets(compressch_t)
 init_signull_script(compressch_t)
+init_read_script_state(compressch_t)
 
 #LRMC/LRMS
 libkiumd_ioctl_lib_file(compressch_t)
@@ -114,3 +118,5 @@ manage_sock_files_pattern(compressch_t, compressch_run_t, compressch_run_t)
 #   avc: denied { create } name="qlf_dumps" tclass=dir
 #     scontext=...:compressch_t tcontext=...:qdss_service_var_t
 qdssservice_manage_var_dumps(compressch_t)
+# /etc/test_schedule.xml and /etc/qso_config.xml
+heterosched_read_etc_files(compressch_t)

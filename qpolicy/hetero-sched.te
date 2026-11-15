@@ -1,0 +1,32 @@
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+# SPDX-License-Identifier: BSD-3-Clause-Clear
+
+policy_module(hetero-sched, 1.0)
+
+type heterosched_t;
+type heterosched_exec_t;
+type heterosched_etc_t;
+type heterosched_tmpfs_t;
+
+init_daemon_domain(heterosched_t, heterosched_exec_t)
+
+#to allow access to /etc/test_schedule.xml and /etc/qso_config.xml
+files_config_file(heterosched_etc_t)
+heterosched_read_etc_files(heterosched_t)
+
+allow heterosched_t self:process { getsched setsched };
+allow heterosched_t self:capability sys_nice;
+
+init_rw_script_stream_sockets(heterosched_t)
+init_signull_script(heterosched_t)
+init_read_script_state(heterosched_t)
+
+files_tmpfs_file(heterosched_tmpfs_t)
+fs_tmpfs_filetrans(heterosched_t, heterosched_tmpfs_t, { dir file })
+heterosched_create_tmpfs_files(heterosched_t)
+heterosched_create_tmpfs_dirs(heterosched_t)
+heterosched_mmap_rw_tmpfs_files(heterosched_t)
+heterosched_setattr_tmpfs_files(heterosched_t)
+allow heterosched_t heterosched_tmpfs_t:file { unlink lock };
+allow heterosched_t heterosched_tmpfs_t:dir read;
+fs_getattr_tmpfs(heterosched_t)

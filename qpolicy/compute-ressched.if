@@ -81,6 +81,24 @@ interface(`compressch_create_tmpfs_files',`
                                   
 ######################################
 ## <summary>
+##  Create compute-ressched tmpfs directories.
+## </summary>
+## <param name="domain">
+##  <summary>
+##  Domain allowed.
+##  </summary>
+## </param>
+#
+interface(`compressch_create_tmpfs_dirs',`
+    gen_require(`
+        type compressch_tmpfs_t;
+    ')
+
+    create_dirs_pattern($1, compressch_tmpfs_t, compressch_tmpfs_t)
+')                                                                         
+                                  
+######################################
+## <summary>
 ##  Map, read and write compute-ressched tmpfs files.
 ## </summary>
 ## <param name="domain">
