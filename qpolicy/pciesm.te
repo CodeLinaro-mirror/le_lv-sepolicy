@@ -39,7 +39,7 @@ logging_watch_runtime_dirs(pciesm_t)
 libkiumd_mmap_exec_lib_file(pciesm_t)
 libkiumd_read_lib_files(pciesm_t)
 
-dev_read_sysfs(pciesm_t)
+dev_rw_sysfs(pciesm_t)
 kernel_search_debugfs(pciesm_t)
 kernel_read_debugfs(pciesm_t)
 
