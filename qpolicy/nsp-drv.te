@@ -144,3 +144,6 @@ pilrm_use_lrm_run_dir(nsp_drv_t)
 files_runtime_file(nsp_drv_run_t)
 files_pid_filetrans(nsp_drv_t, nsp_drv_run_t, sock_file)
 manage_sock_files_pattern(nsp_drv_t, nsp_drv_run_t, nsp_drv_run_t)
+
+# /var/log/qlf_dumps - QLF client init stats the dump dir and creates its client subdir
+qdssservice_manage_var_dumps(nsp_drv_t)
