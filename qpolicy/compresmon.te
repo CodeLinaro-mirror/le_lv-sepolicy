@@ -128,3 +128,6 @@ manage_sock_files_pattern(compresmon_t, compresmon_run_t, compresmon_run_t)
 #   avc: denied { create } name="qlf_dumps" tclass=dir
 #     scontext=...:compresmon_t tcontext=...:qdss_service_var_t
 qdssservice_manage_var_dumps(compresmon_t)
+
+# connect to kgsl tiny_rpc socket in /run/kgsl
+adreno200_stream_connect(compresmon_t)

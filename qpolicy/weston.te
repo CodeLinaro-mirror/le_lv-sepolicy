@@ -150,6 +150,7 @@ userdom_map_user_tmpfs_files(weston_t)
 
 fs_manage_tmpfs_sockets(weston_t)
 adreno200_connect_sock(weston_t)
+adreno200_stream_connect(weston_t)
 adreno200_power_manage_sock(weston_t)
 
 # /run/udev/data

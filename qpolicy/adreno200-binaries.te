@@ -10,6 +10,7 @@ type adreno200_tmpfs_t;
 type adreno200_dev_t;
 type adreno200_power_t;
 type adreno200_run_t;
+type adreno200_runtime_t;
 
 init_daemon_domain(adreno200_t, adreno200_exec_t)
 
@@ -94,6 +95,14 @@ files_tmp_file(adreno200_tmp_t)
 files_tmp_filetrans(adreno200_t, adreno200_tmp_t, { dir file sock_file })
 manage_files_pattern(adreno200_t, adreno200_tmp_t, adreno200_tmp_t)
 manage_sock_files_pattern(adreno200_t, adreno200_tmp_t, adreno200_tmp_t)
+
+files_runtime_file(adreno200_runtime_t)
+
+# /run/kgsl (tiny_rpc sockets, kgsl log), created by systemd for RuntimeDirectory=kgsl.
+# init_t already manages all runtime dirs (files_manage_all_runtime_dirs in init.te).
+files_search_runtime(adreno200_t)
+manage_sock_files_pattern(adreno200_t, adreno200_runtime_t, adreno200_runtime_t)
+manage_files_pattern(adreno200_t, adreno200_runtime_t, adreno200_runtime_t)
 
 files_tmpfs_file(adreno200_tmpfs_t)
 fs_tmpfs_filetrans(adreno200_t, adreno200_tmpfs_t, { dir file })
