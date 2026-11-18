@@ -108,6 +108,7 @@ allow eva_auto_t self:capability { sys_resource sys_nice net_admin dac_override 
 # sv_server connects back to its LRM callback socket while running in
 # initrc_t.
 init_stream_connect_script(eva_auto_t)
+unconfined_stream_connect(eva_auto_t)
 
 files_tmp_file(eva_auto_tmp_t)
 files_tmp_filetrans(eva_auto_t, eva_auto_tmp_t, { dir fifo_file file lnk_file })
