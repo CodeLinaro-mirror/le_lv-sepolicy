@@ -123,6 +123,7 @@ dev_dontaudit_scmnode_sec_dev(qcx_server_t)
 allow qcx_server_t self:process { setrlimit setsched ptrace };
 allow qcx_server_t self:capability { sys_resource sys_nice dac_override sys_ptrace net_admin };
 
+kernel_read_vm_overcommit_sysctl(qcx_server_t)
 
 pilrm_rw_tmpfs_files(qcx_server_t);
 
