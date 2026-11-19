@@ -63,6 +63,7 @@ systemd_logind_nnp_trans(initrc_t)
 systemd_networkd_nnp_trans(initrc_t)
 systemd_coredump_nnp_trans(initrc_t)
 systemd_userdbd_nnp_trans(initrc_t)
+systemd_rfkill_nnp_trans(initrc_t)
 
 # leprop-service: NNP transition + init scripts (setprop/persist-prop.sh/etc)
 # access /dev/socket/leprop-service while running in initrc_t
