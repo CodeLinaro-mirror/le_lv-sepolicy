@@ -52,6 +52,7 @@ owfds_read_lib_files(qcx_server_t)
 # unconfined
 unconfined_ptrace(qcx_server_t)
 unconfined_server_ptrace(qcx_server_t)
+allow qcx_server_t unconfined_t:unix_stream_socket connectto;
 
 # user_temp_t
 userdom_write_user_tmp_files(qcx_server_t)
@@ -156,13 +157,17 @@ allow qcx_server_t self:unix_stream_socket { listen };
 allow qcx_server_t self:capability { sys_resource sys_nice dac_override sys_ptrace net_admin };
 allow qcx_server_t self:fifo_file { read write };
 
+kernel_read_vm_overcommit_sysctl(qcx_server_t)
+
 # /tmp/camera/qcx_socket_<hex> -- dynamically-named sockets qcx_server and
 # qcx_be_server create to talk to each other:
+#   avc: denied { create } name="qcx_socket_debfcadf" tclass=sock_file
+#     scontext=...:qcx_server_t tcontext=...:qcx_server_tmpfs_t
 #   avc: denied { write } name="qcx_socket_007c8c8c" tclass=sock_file
 #     scontext=...:qcx_server_t tcontext=...:qcx_server_tmpfs_t
 #   avc: denied { connectto } path="/tmp/camera/qcx_socket_007c8c8c"
 #     scontext=...:qcx_server_t tcontext=...:qcx_be_server_t
-allow qcx_server_t qcx_server_tmpfs_t:sock_file write;
+manage_sock_files_pattern(qcx_server_t, qcx_server_tmpfs_t, qcx_server_tmpfs_t)
 allow qcx_server_t qcx_be_server_t:unix_stream_socket connectto;
 
 pilrm_rw_tmpfs_files(qcx_server_t);
