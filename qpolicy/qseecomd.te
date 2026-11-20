@@ -102,6 +102,10 @@ fs_create_write_tmp_files(qseecomd_t)
 fs_rw_tmpfs_dirs(qseecomd_t)
 fs_manage_tmpfs_files(qseecomd_t)
 
+# default_t
+files_manage_default_dirs(qseecomd_t)
+files_manage_default_files(qseecomd_t)
+
 # openwfds
 owfds_map_lib_files(qseecomd_t)
 owfds_read_lib_files(qseecomd_t)
