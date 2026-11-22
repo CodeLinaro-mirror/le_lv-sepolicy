@@ -40,6 +40,7 @@ video_driver_use_stream_sockets(hyp_video_t)
 
 # video driver unix_stream_socket connect
 video_driver_socket_connect(hyp_video_t)
+init_write_initrc_runtime_sock_files(hyp_video_t)
 
 # ========== local ==========
 allow hyp_video_t self:unix_dgram_socket { create connect getopt setopt };

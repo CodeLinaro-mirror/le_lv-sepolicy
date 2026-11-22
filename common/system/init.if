@@ -148,6 +148,43 @@ interface(`init_create_initrc_runtime_sock_files',`
 
 ########################################
 ## <summary>
+## Write socket files under initrc_runtime_t directories
+## </summary>
+## <param name="domain">
+## <summary>
+## Domain allowed access.
+## </summary>
+## </param>
+#
+interface(`init_write_initrc_runtime_sock_files',`
+    gen_require(`
+        type initrc_runtime_t;
+    ')
+
+    write_sock_files_pattern($1, initrc_runtime_t, initrc_runtime_t)
+')
+
+########################################
+## <summary>
+## Create, write and delete socket files under
+## initrc_runtime_t directories
+## </summary>
+## <param name="domain">
+## <summary>
+## Domain allowed access.
+## </summary>
+## </param>
+#
+interface(`init_manage_initrc_runtime_sock_files',`
+    gen_require(`
+        type initrc_runtime_t;
+    ')
+
+    manage_sock_files_pattern($1, initrc_runtime_t, initrc_runtime_t)
+')
+
+########################################
+## <summary>
 ## Get the attributes of fifo files under
 ## initrc_runtime_t directories.
 ## </summary>
