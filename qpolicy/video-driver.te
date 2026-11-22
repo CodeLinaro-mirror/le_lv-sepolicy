@@ -61,8 +61,12 @@ init_dbus_chat(video_driver_t)
 # checks service:status against the unit's type (systemd_unit_t).
 init_get_generic_units_status(video_driver_t)
 
+init_manage_initrc_runtime_sock_files(video_driver_t)
+qdssservice_manage_var_dumps(video_driver_t)
+
 systemd_read_logind_sessions_files(video_driver_t)
 systemd_login_read_pid_files(video_driver_t)
+systemd_nspawn_use_fds(video_driver_t)
 
 dbus_stream_connect_system_dbusd(video_driver_t)
 dbus_chat_session_bus(video_driver_t)
