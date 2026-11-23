@@ -110,7 +110,6 @@ dev_rw_vfio_dev(video_driver_t)
 dev_read_sysfs(video_driver_t)
 
 qseecomd_search_data_dirs(video_driver_t)
-minkdescriptor_mmap_lib_files(video_driver_t)
 
 hyp_video_read_pid(video_driver_t)
 

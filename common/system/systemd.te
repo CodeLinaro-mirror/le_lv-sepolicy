@@ -145,14 +145,12 @@ gpce_be_getattr_lib_files(systemd_nspawn_t)
 keymaster_getattr_lib_files(systemd_nspawn_t)
 gptee_getattr_lib_files(systemd_nspawn_t)
 getattr_she_lib_files(systemd_nspawn_t)
-minkdescriptor_getattr_lib_files(systemd_nspawn_t)
 ipp_getattr_lib_files(systemd_nspawn_t)
 weston_getattr_lib_files(systemd_nspawn_t)
 
 # The guest's weston-simple-egl/dmabuf_heap_sharing/hyp_udmabuf_test/she_client
 # binaries need deeper access than the metadata-only stat pass above once they
 # actually run inside the container (map/manage, not just getattr):
-minkdescriptor_mmap_lib_files(systemd_nspawn_t)
 gpce_be_map_lib_files(systemd_nspawn_t)
 gptee_mmap_lib_files(systemd_nspawn_t)
 keymaster_mmap_lib_files(systemd_nspawn_t)

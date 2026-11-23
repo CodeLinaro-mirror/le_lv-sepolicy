@@ -9,12 +9,6 @@ type smcinvoke_service_run_t;
 
 init_daemon_domain(smcinvoke_service_t, smcinvoke_service_exec_t)
 
-# minkdescriptor
-type minkdescriptor_lib_t;
-fs_associate(minkdescriptor_lib_t)
-files_type(minkdescriptor_lib_t)
-minkdescriptor_mmap_lib_files(smcinvoke_service_t)
-
 # self
 allow smcinvoke_service_t self:unix_dgram_socket { create connect write getopt setopt };
 allow smcinvoke_service_t self:unix_stream_socket connectto;

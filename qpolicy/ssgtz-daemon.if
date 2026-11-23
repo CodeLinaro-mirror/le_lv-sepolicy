@@ -57,20 +57,3 @@ interface(`ssgtz_daemon_use_fds',`
     allow $1 ssgtz_daemon_t:fd use;
 ')
 
-########################################
-## <summary>
-##  mmap to libtaautoload library files.
-## </summary>
-## <param name="domain">
-##  <summary>
-##  Domain allowed access.
-##  </summary>
-## </param>
-#
-interface(`libtaautoload_mmap_lib_files',`
-    gen_require(`
-        type libtaautoload_lib_t;
-    ')
-
-    allow $1 libtaautoload_lib_t:file mmap_exec_file_perms;
-')
