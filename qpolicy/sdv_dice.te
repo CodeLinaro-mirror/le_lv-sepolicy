@@ -10,6 +10,10 @@ type sdv_dice_vm_t;
 
 # init
 init_daemon_domain(sdv_dice_t,sdv_dice_exec_t)
+
+# use fd of the kernel library file (/usr/lib is an overlay mounted before the policy is loaded:
+# its lower files are opened with the credentials of kernel_t)
+kernel_use_fds(sdv_dice_t)
 init_rw_script_stream_sockets(sdv_dice_t);
 
 dev_node(sdv_dice_opendice_t)

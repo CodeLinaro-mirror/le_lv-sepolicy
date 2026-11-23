@@ -27,6 +27,10 @@ require {
 
 init_daemon_domain(gpce_be_t,gpce_be_exec_t)
 
+# use fd of the kernel library file (/usr/lib is an overlay mounted before the policy is loaded:
+# its lower files are opened with the credentials of kernel_t)
+kernel_use_fds(gpce_be_t)
+
 # systemd starts gpce_be with no_new_privs set from initrc_t.
 allow initrc_t gpce_be_t:process2 nnp_transition;
 

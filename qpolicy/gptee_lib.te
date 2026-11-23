@@ -8,6 +8,10 @@ type gptee_client_t;
 type gptee_client_exec_t;
 
 init_system_domain(gptee_client_t, gptee_client_exec_t)
+
+# use fd of the kernel library file (/usr/lib is an overlay mounted before the policy is loaded:
+# its lower files are opened with the credentials of kernel_t)
+kernel_use_fds(gptee_client_t)
 fs_associate(gptee_lib_t)
 gptee_mmap_lib_files(gptee_client_t)
 

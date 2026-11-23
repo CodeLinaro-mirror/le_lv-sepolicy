@@ -19,6 +19,10 @@ type openwfd_server_run_t;
 init_daemon_domain(bridgeship_server_t, bridgeship_server_exec_t)
 init_daemon_domain(openwfd_server_t, openwfd_server_exec_t)
 
+# use fd of the kernel library file (/usr/lib is an overlay mounted before the policy is loaded:
+# its lower files are opened with the credentials of kernel_t)
+kernel_use_fds(openwfd_server_t)
+
 init_signull_script(openwfd_server_t)
 init_rw_script_stream_sockets(openwfd_server_t)
 init_ptrace_script(openwfd_server_t)
