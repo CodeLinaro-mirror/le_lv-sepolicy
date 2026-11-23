@@ -14,6 +14,10 @@ type video_driver_run_t;
 
 init_daemon_domain(video_driver_t, video_driver_exec_t)
 
+# use fd of the kernel library file (/usr/lib is an overlay mounted before the policy is loaded:
+# its lower files are opened with the credentials of kernel_t)
+kernel_use_fds(video_driver_t)
+
 init_rw_script_stream_sockets(video_driver_t)
 init_ptrace_script(video_driver_t)
 init_read_script_state(video_driver_t)

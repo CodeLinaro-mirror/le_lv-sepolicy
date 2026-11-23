@@ -9,6 +9,10 @@ type smcinvoke_service_run_t;
 
 init_daemon_domain(smcinvoke_service_t, smcinvoke_service_exec_t)
 
+# use fd of the kernel library file (/usr/lib is an overlay mounted before the policy is loaded:
+# its lower files are opened with the credentials of kernel_t)
+kernel_use_fds(smcinvoke_service_t)
+
 # self
 allow smcinvoke_service_t self:unix_dgram_socket { create connect write getopt setopt };
 allow smcinvoke_service_t self:unix_stream_socket connectto;

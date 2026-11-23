@@ -13,6 +13,10 @@ type ipp_run_t;
 
 init_daemon_domain(ipp_t,ipp_exec_t)
 
+# use fd of the kernel library file (/usr/lib is an overlay mounted before the policy is loaded:
+# its lower files are opened with the credentials of kernel_t)
+kernel_use_fds(ipp_t)
+
 # dosfs_t
 fs_manage_dos_dirs(ipp_t)
 fs_list_dos(ipp_t)
