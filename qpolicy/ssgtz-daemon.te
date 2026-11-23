@@ -31,7 +31,6 @@ dev_rw_dma_dev(ssgtz_daemon_t)
 
 # /dev/smcinvoke
 dev_rw_smcinvoke_dev(ssgtz_daemon_t)
-minkdescriptor_mmap_lib_files(ssgtz_daemon_t)
 smcinvoke_server_stream_connectto(ssgtz_daemon_t)
 
 #GPTEE
@@ -85,12 +84,6 @@ pilrm_use_lrm_run_dir(ssgtz_daemon_t)
 
 # use fd of the kernel library file
 kernel_use_fds(ssgtz_daemon_t)
-
-# libtaautoload library - only used by ssgtz_daemon_t
-type libtaautoload_lib_t;
-files_type(libtaautoload_lib_t)
-fs_associate(libtaautoload_lib_t)
-libtaautoload_mmap_lib_files(ssgtz_daemon_t)
 
 # ssgtz-daemon creates its socket directly under /run (var_run_t);
 # transition it to its own dedicated type instead of the shared
