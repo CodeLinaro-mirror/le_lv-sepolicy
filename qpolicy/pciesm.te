@@ -74,3 +74,8 @@ pilrm_use_lrm_run_dir(pciesm_t)
 files_runtime_file(pciesm_run_t)
 files_pid_filetrans(pciesm_t, pciesm_run_t, sock_file)
 manage_sock_files_pattern(pciesm_t, pciesm_run_t, pciesm_run_t)
+
+# QLF creates and chmods /run/lrm/qlf_pcie-service.sock.
+# Observed AVCs: var_run_t:dir { write add_name }, sock_file { create setattr }.
+files_create_generic_runtime_sockets(pciesm_t)
+files_setattr_generic_runtime_sockets(pciesm_t)

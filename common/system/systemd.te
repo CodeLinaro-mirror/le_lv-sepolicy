@@ -317,6 +317,8 @@ init_create_var_lib_dirs(systemd_tmpfiles_t)
 fs_watch_memory_pressure(systemd_userdbd_t)
 
 power_create_pm_dirs(systemd_tmpfiles_t)
+# tmpfiles applies the configured mode and ownership to /run/qcom_pm.
+power_setattr_pm_dirs(systemd_tmpfiles_t)
 adreno200_read_tmpfs_files(systemd_tmpfiles_t)
 create_audit_log_dir(systemd_tmpfiles_t)
 safetymonitor_read_tmpfs_files(systemd_tmpfiles_t)

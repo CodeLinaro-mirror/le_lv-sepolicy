@@ -3,6 +3,31 @@
 
 ## <summary>Policy for SELinux policy and userland applications.</summary>
 
+########################################
+## <summary>Create generic runtime socket files.</summary>
+## <param name="domain"><summary>Socket creator domain.</summary></param>
+#
+interface(`files_create_generic_runtime_sockets',`
+    gen_require(`
+        type var_run_t;
+    ')
+
+    allow $1 var_run_t:dir { write add_name };
+    allow $1 var_run_t:sock_file create;
+')
+
+########################################
+## <summary>Set attributes of generic runtime socket files.</summary>
+## <param name="domain"><summary>Socket owner domain.</summary></param>
+#
+interface(`files_setattr_generic_runtime_sockets',`
+    gen_require(`
+        type var_run_t;
+    ')
+
+    allow $1 var_run_t:sock_file setattr;
+')
+
 ##################################
 ## <summary>
 ##  Create generic files under /var.
