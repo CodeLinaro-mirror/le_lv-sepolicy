@@ -58,6 +58,11 @@ allow fastrpc_rm_t self:capability { sys_resource sys_nice net_admin sys_ptrace 
 allow fastrpc_rm_t self:process { setrlimit setsched getsched signal};
 allow fastrpc_rm_t initrc_t:unix_dgram_socket sendto;
 
+gen_require(`
+    type systemd_nspawn_t;
+')
+allow fastrpc_rm_t systemd_nspawn_t:unix_dgram_socket sendto;
+
 # /persist
 files_list_default_dirs(fastrpc_rm_t)
 
