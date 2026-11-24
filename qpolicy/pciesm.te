@@ -9,6 +9,7 @@ type pciesm_tmpfs_t;
 type pciesm_power_t;
 type pciesm_tmp_t;
 type pciesm_etc_t;
+type pciesm_run_t;
 
 init_daemon_domain(pciesm_t, pciesm_exec_t)
 init_search_runtime(pciesm_t)
@@ -65,3 +66,11 @@ allow pciesm_t self:capability { sys_admin sys_resource sys_nice};
 allow pciesm_t self:process { getsched setsched signal };
 
 power_use_pm_register(pciesm_t, pciesm_power_t)
+
+qdssservice_manage_var_dumps(pciesm_t)
+
+pilrm_use_lrm_run_dir(pciesm_t)
+
+files_runtime_file(pciesm_run_t)
+files_pid_filetrans(pciesm_t, pciesm_run_t, sock_file)
+manage_sock_files_pattern(pciesm_t, pciesm_run_t, pciesm_run_t)

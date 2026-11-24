@@ -66,6 +66,7 @@ unconfined_use_fds(weston_t)
 adreno200_ptrace(weston_t)
 
 adreno200_use_fds(weston_t)
+gstreamer_use_fds(weston_t)
 
 # /run/systemd/seats/seat0
 systemd_read_logind_sessions_files(weston_t)
@@ -78,7 +79,7 @@ dbus_write_pid_sock_files(weston_t)
 # pm_register
 power_use_pm_register(weston_t, weston_power_t)
 
-dev_read_sysfs(weston_t)
+dev_rw_sysfs(weston_t)
 
 # /dev/socket/leprop-service
 dev_manage_generic_sockets(weston_t)
@@ -236,9 +237,14 @@ allow weston_t self:netlink_kobject_uevent_socket create_socket_perms;
 allow weston_t self:unix_stream_socket { connectto };
 allow weston_t self:fifo_file { rw_fifo_file_perms };
 
-allow weston_t weston_exec_t:file execute_no_trans;
+weston_exec(weston_t)
 allow weston_t weston_tmpfs_t:file delete_file_perms;
 allow weston_t weston_tmp_t:sock_file { create_file_perms delete_sock_file_perms write };
 allow kernel_t weston_lib_t:file { getattr open read };
 
 pilrm_use_lrm_run_dir(weston_t)
+
+# weston_t inherits a memfd (wayland-cursor buffer) from a client running
+# in systemd_nspawn_t (the AV test container's weston-simple-egl) across
+# their Wayland connection.
+systemd_nspawn_use_fds(weston_t)

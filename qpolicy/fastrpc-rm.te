@@ -44,19 +44,26 @@ glinkserver_ptrace(fastrpc_rm_t)
 glinkserver_use_fds(fastrpc_rm_t)
 
 audio_service_signull(fastrpc_rm_t)
+audioservice_dgram_send(fastrpc_rm_t)
 
 unconfined_server_signull(fastrpc_rm_t)
 unconfined_signull(fastrpc_rm_t)
 unconfined_server_ptrace(fastrpc_rm_t)
 unconfined_ptrace(fastrpc_rm_t)
+unconfined_use_fds(fastrpc_rm_t)
 
 # ========== local ==========
 allow fastrpc_rm_t self:unix_dgram_socket { create connect getopt setopt };
 allow fastrpc_rm_t self:capability { sys_resource sys_nice net_admin sys_ptrace dac_override };
 allow fastrpc_rm_t self:process { setrlimit setsched getsched signal};
+allow fastrpc_rm_t initrc_t:unix_dgram_socket sendto;
 
 # /persist
 files_list_default_dirs(fastrpc_rm_t)
+
+# /persist/fastrpc_rpc_timeout.debug — RPC-timeout watchdog config file, read
+# at fastrpc-rm startup and re-read via inotify on the /persist directory.
+files_read_var_files(fastrpc_rm_t)
 
 # /tmp/lrmc_log_(pid).txt
 files_tmp_file(fastrpc_rm_tmp_t)
@@ -102,9 +109,16 @@ nsp_drv_signull(fastrpc_rm_t)
 fastrpc_signull(fastrpc_rm_t)
 
 pilrm_use_lrm_run_dir(fastrpc_rm_t)
-# fastrpc-rm creates its socket directly under /run (var_run_t);
+# fastrpc-rm creates its LRM socket directly under /run (var_run_t);
 # transition it to its own dedicated type instead of the shared
 # var_run_t:
 files_runtime_file(fastrpc_rm_run_t)
 files_pid_filetrans(fastrpc_rm_t, fastrpc_rm_run_t, sock_file)
 manage_sock_files_pattern(fastrpc_rm_t, fastrpc_rm_run_t, fastrpc_rm_run_t)
+
+# /run/fastrpc/ - fastrpc IPC moved from POSIX mqueues to pathname AF_UNIX
+# sockets (FRPC_IPC_SOCK_DIR in fastrpc_ipc.c, container support, mproc-umd
+# commit b5c3938), so fastrpc-rm now mkdir()s this directory itself and
+# binds its frpc_{rx,tx} sockets inside it. Transition the directory to
+# the same dedicated type:
+fastrpc_rm_use_ipc_run_dir(fastrpc_rm_t)
