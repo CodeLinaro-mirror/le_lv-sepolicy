@@ -4,6 +4,18 @@
 ## <summary>Policy for SELinux policy and userland applications.</summary>
 
 ########################################
+## <summary>Set attributes of power-manager directories.</summary>
+## <param name="domain"><summary>Directory manager domain.</summary></param>
+#
+interface(`power_setattr_pm_dirs',`
+    gen_require(`
+        type power_qcom_pm_t;
+    ')
+
+    allow $1 power_qcom_pm_t:dir setattr;
+')
+
+########################################
 ## <summary>
 ##  Allow domain to use pm_register and pm_deregister
 ## </summary>
