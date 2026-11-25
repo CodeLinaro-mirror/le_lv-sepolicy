@@ -24,6 +24,24 @@ files_manage_var_files(qlf_logging_t)
 files_manage_var_dirs(qlf_logging_t)
 files_read_var_symlinks(qlf_logging_t)
 
+# qlf-kernel-loggingd creates qlf_kernel_client.sock directly under /run
+# (var_run_t). Label it initrc_runtime_t, the same as the other qlf sockets
+# (qlf_command.sock, qlf_event.sock, qlf_minidump.sock), so that LRM clients
+# treat them uniformly:
+#   avc: denied { write } name="/" dev="tmpfs"
+#     scontext=...:qlf_logging_t tcontext=...:var_run_t tclass=dir
+require {
+    type initrc_t;
+    type initrc_runtime_t;
+}
+# create-time transition + write/add_name on the /run (var_run_t) directory
+files_pid_filetrans(qlf_logging_t, initrc_runtime_t, sock_file)
+# create/own qlf_kernel_client.sock, and open/connect to the sibling qlf
+# sockets (qlf_event.sock etc.) which carry the same label
+allow qlf_logging_t initrc_runtime_t:sock_file { create setattr unlink getattr read write };
+# connect to the helper process that listens on those sockets
+allow qlf_logging_t initrc_t:unix_stream_socket connectto;
+
 # /tmp/<subsystem>_<ts>.trace snapshot files
 files_tmp_file(qlf_logging_tmp_t)
 files_tmp_filetrans(qlf_logging_t, qlf_logging_tmp_t, { dir file })
