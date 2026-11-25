@@ -56,3 +56,58 @@ interface(`gstreamer_binder',`
 
     allow $1 gstreamer_t:binder { call transfer };
 ')
+
+######################################
+## <summary>
+##  Map and execute GStreamer plugin library files.
+## </summary>
+## <param name="domain">
+##  <summary>
+##  Domain allowed access.
+##  </summary>
+## </param>
+#
+interface(`gstreamer_map_lib_files',`
+    gen_require(`
+        type gstreamer_lib_t;
+    ')
+
+    allow $1 gstreamer_lib_t:file mmap_exec_file_perms;
+')
+
+########################################
+## <summary>
+##  Read GStreamer plugin library files.
+## </summary>
+## <param name="domain">
+##  <summary>
+##  Domain allowed access.
+##  </summary>
+## </param>
+#
+interface(`gstreamer_read_lib_files',`
+    gen_require(`
+        type gstreamer_lib_t;
+    ')
+
+    allow $1 gstreamer_lib_t:file read_file_perms;
+')
+
+########################################
+## <summary>
+##  Read GStreamer data files.
+## </summary>
+## <param name="domain">
+##  <summary>
+##  Domain allowed access.
+##  </summary>
+## </param>
+#
+interface(`gstreamer_read_data_files',`
+    gen_require(`
+        type gstreamer_data_t;
+    ')
+
+    allow $1 gstreamer_data_t:file read_file_perms;
+')
+
