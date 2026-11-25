@@ -5,6 +5,11 @@ policy_module(gstreamer, 1.0)
 
 type gstreamer_t;
 type gstreamer_exec_t;
+type gstreamer_lib_t;
+type gstreamer_data_t;
+
+files_type(gstreamer_lib_t)
+files_type(gstreamer_data_t)
 init_daemon_domain(gstreamer_t, gstreamer_exec_t)
 
 alsa_read_config(gstreamer_t)
@@ -93,6 +98,12 @@ allow gstreamer_t self:fifo_file { getattr ioctl read write };
 allow gstreamer_t self:netlink_kobject_uevent_socket { bind create getattr setopt };
 allow gstreamer_t self:process { setcap setsched signal };
 allow gstreamer_t self:unix_dgram_socket { connect create write };
+
+allow gstreamer_t gstreamer_exec_t:file execute_no_trans;
+
+gstreamer_read_data_files(gstreamer_t)
+gstreamer_map_lib_files(gstreamer_t)
+
 
 #============= sysadm_t ==============
 dev_read_video_dev(sysadm_t)
