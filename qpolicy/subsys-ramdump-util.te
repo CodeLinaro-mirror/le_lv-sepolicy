@@ -92,3 +92,11 @@ manage_sock_files_pattern(subsys_ramdump_util_t, subsys_ramdump_util_run_t, subs
 #   avc: denied { create } name="qlf_dumps" tclass=dir
 #     scontext=...:subsys_ramdump_util_t tcontext=...:qdss_service_var_t
 qdssservice_manage_var_dumps(subsys_ramdump_util_t)
+
+corecmd_exec_bin(subsys_ramdump_util_t)
+corecmd_exec_shell(subsys_ramdump_util_t)
+init_read_runtime_files(subsys_ramdump_util_t)
+systemd_read_journal_files(subsys_ramdump_util_t)
+logging_search_logs(subsys_ramdump_util_t)
+
+allow subsys_ramdump_util_t self:fifo_file { getattr ioctl read write };
