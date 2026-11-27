@@ -69,6 +69,8 @@ system_core_leprop_nnp_trans(initrc_t)
 system_core_rw_leprop_socket(initrc_t)
 
 weston_read_lib_files(initrc_t)
+gstreamer_read_lib_files(initrc_t)
+gstreamer_read_data_files(initrc_t)
 
 fs_watch_memory_pressure(initrc_t)
 
