@@ -3,3 +3,4 @@
 
 files_search_default(chkpwd_t)
 term_use_unallocated_ttys(chkpwd_t)
+kernel_use_fds(chkpwd_t)
