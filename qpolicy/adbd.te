@@ -165,8 +165,6 @@ allow pil_rm_t bin_t:dir search;
 allow pil_rm_t bin_t:file { getattr open read };
 
 #============= qcx_server_t ==============
-permissive qcx_server_t;
-permissive qcx_be_server_t;
 allow qcx_server_t bin_t:dir { getattr open read search };
 allow qcx_server_t debugfs_t:dir search;
 allow qcx_server_t initrc_t:unix_stream_socket connectto;
