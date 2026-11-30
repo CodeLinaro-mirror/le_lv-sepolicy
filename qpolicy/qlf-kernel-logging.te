@@ -43,6 +43,10 @@ allow qlf_logging_t initrc_runtime_t:sock_file { create setattr unlink getattr r
 # connect to the helper process that listens on those sockets
 allow qlf_logging_t initrc_t:unix_stream_socket connectto;
 
+qdssservice_search_var_dir(qlf_logging_t)
+qdssservice_manage_var_subdirs(qlf_logging_t)
+qdssservice_manage_var_dumps(qlf_logging_t)
+
 # /tmp/<subsystem>_<ts>.trace snapshot files
 files_tmp_file(qlf_logging_tmp_t)
 files_tmp_filetrans(qlf_logging_t, qlf_logging_tmp_t, { dir file })
