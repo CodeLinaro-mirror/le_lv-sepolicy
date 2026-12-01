@@ -120,6 +120,24 @@ interface(`files_relabel_default_dirs',`
 
 ##################################
 ## <summary>
+##  Set attributes of directories with the default file type.
+## </summary>
+## <param name="domain">
+##  <summary>
+##  Domain allowed access.
+##  </summary>
+## </param>
+#
+interface(`files_setattr_default_dirs',`
+    gen_require(`
+        type default_t;
+    ')
+
+    allow $1 default_t:dir setattr;
+')
+
+##################################
+## <summary>
 ##  Search and list dirs under default type.
 ## </summary>
 ## <param name="domain">
@@ -153,6 +171,24 @@ interface(`files_create_default_files',`
     ')
 
     create_files_pattern($1, default_t, default_t)
+')
+
+##################################
+## <summary>
+##  Relabel files from the default file type.
+## </summary>
+## <param name="domain">
+##  <summary>
+##  Domain allowed access.
+##  </summary>
+## </param>
+#
+interface(`files_relabelfrom_default_files',`
+    gen_require(`
+        type default_t;
+    ')
+
+    allow $1 default_t:file relabelfrom;
 ')
 
 ##################################

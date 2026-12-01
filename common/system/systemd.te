@@ -336,6 +336,9 @@ videodriver_read_tmpfs_files(systemd_tmpfiles_t)
 videodriver_list_tmpfs_dirs(systemd_tmpfiles_t)
 sysstat_manage_log(systemd_tmpfiles_t)
 files_manage_default_files(systemd_tmpfiles_t)
+files_setattr_default_dirs(systemd_tmpfiles_t)
+files_relabel_default_dirs(systemd_tmpfiles_t)
+files_relabelfrom_default_files(systemd_tmpfiles_t)
 files_read_default_symlinks(systemd_tmpfiles_t)
 
 files_search_default(systemd_modules_load_t)
@@ -347,7 +350,6 @@ files_search_default(systemd_sysctl_t)
 files_search_default(systemd_userdbd_t)
 files_search_default(systemd_user_runtime_dir_t)
 files_manage_default_dirs(systemd_update_done_t)
-files_relabel_default_dirs(systemd_tmpfiles_t)
 files_manage_generic_spool_dirs(systemd_tmpfiles_t)
 
 #systemd_logind access /var/lib/systemd/linger
