@@ -1,0 +1,95 @@
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+# SPDX-License-Identifier: BSD-3-Clause-Clear
+
+## <summary>Policy interface for SELinux policy and userland applications.</summary>
+
+######################################
+## <summary>
+##  Read hetero-sched config files under /etc.
+## </summary>
+## <param name="domain">
+##  <summary>
+##  Domain allowed.
+##  </summary>
+## </param>
+#
+interface(`heterosched_read_etc_files',`
+    gen_require(`
+        type heterosched_etc_t;
+    ')
+
+    files_search_etc($1)
+    allow $1 heterosched_etc_t:file read_file_perms;
+')
+
+######################################
+## <summary>
+##  Create hetero-sched tmpfs files.
+## </summary>
+## <param name="domain">
+##  <summary>
+##  Domain allowed.
+##  </summary>
+## </param>
+#
+interface(`heterosched_create_tmpfs_files',`
+    gen_require(`
+        type heterosched_tmpfs_t;
+    ')
+
+    create_files_pattern($1, heterosched_tmpfs_t, heterosched_tmpfs_t)
+')
+
+######################################
+## <summary>
+##  Create hetero-sched tmpfs directories.
+## </summary>
+## <param name="domain">
+##  <summary>
+##  Domain allowed.
+##  </summary>
+## </param>
+#
+interface(`heterosched_create_tmpfs_dirs',`
+    gen_require(`
+        type heterosched_tmpfs_t;
+    ')
+
+    create_dirs_pattern($1, heterosched_tmpfs_t, heterosched_tmpfs_t)
+')
+
+######################################
+## <summary>
+##  Map, read and write hetero-sched tmpfs files.
+## </summary>
+## <param name="domain">
+##  <summary>
+##  Domain allowed.
+##  </summary>
+## </param>
+#
+interface(`heterosched_mmap_rw_tmpfs_files',`
+    gen_require(`
+        type heterosched_tmpfs_t;
+    ')
+
+    mmap_rw_files_pattern($1, heterosched_tmpfs_t, heterosched_tmpfs_t)
+')
+
+######################################
+## <summary>
+##  Setattr hetero-sched tmpfs files.
+## </summary>
+## <param name="domain">
+##  <summary>
+##  Domain allowed.
+##  </summary>
+## </param>
+#
+interface(`heterosched_setattr_tmpfs_files',`
+    gen_require(`
+        type heterosched_tmpfs_t;
+    ')
+
+    allow $1 heterosched_tmpfs_t:file setattr;
+')

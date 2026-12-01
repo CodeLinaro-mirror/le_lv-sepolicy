@@ -1,0 +1,6 @@
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+# SPDX-License-Identifier: BSD-3-Clause-Clear
+
+/usr/bin/qso                  --      gen_context(system_u:object_r:heterosched_exec_t,s0)
+/etc/test_schedule.xml                 --      gen_context(system_u:object_r:heterosched_etc_t,s0)
+/etc/qso_config.xml                    --      gen_context(system_u:object_r:heterosched_etc_t,s0)
