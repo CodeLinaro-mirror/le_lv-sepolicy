@@ -66,10 +66,25 @@ dev_rw_binder_dev(gstreamer_t)
 init_binder(gstreamer_t)
 dev_rw_dma_dev(gstreamer_t)
 
+libkiumd_mmap_exec_lib_file(gstreamer_t)
+qseecomd_search_data_dirs(gstreamer_t)
+
+init_write_initrc_runtime_sock_files(gstreamer_t)
+video_driver_socket_connect(gstreamer_t)
+video_driver_use_stream_sockets(gstreamer_t)
+video_driver_use_fds(gstreamer_t)
+compresmgr_rw_etc_files(gstreamer_t)
+
 # waylandsink/glimagesink: wayland socket and Adreno hgsl.
 weston_write_tmp_sock_files(gstreamer_t)
 weston_stream_connectto(gstreamer_t)
 dev_rw_hgsl_dev(gstreamer_t)
+fs_write_tmpfs_socket_files(gstreamer_t)
+
+adreno200_connect_sock(gstreamer_t)
+adreno200_use_fds(gstreamer_t)
+dev_rw_ksync_dev(gstreamer_t)
+compresmgr_getattr_run_sock_files(gstreamer_t)
 
 # Property lookups through leprop-service.
 system_core_connectto_leprop(gstreamer_t)
@@ -93,7 +108,7 @@ unconfined_use_fds(gstreamer_t)
 userdom_list_user_tmp(gstreamer_t)
 userdom_map_user_tmpfs_files(gstreamer_t)
 
-allow gstreamer_t self:capability { dac_override sys_admin };
+allow gstreamer_t self:capability { dac_override sys_admin sys_nice };
 allow gstreamer_t self:fifo_file { getattr ioctl read write };
 allow gstreamer_t self:netlink_kobject_uevent_socket { bind create getattr setopt };
 allow gstreamer_t self:process { setcap setsched signal };

@@ -78,6 +78,7 @@ sysnet_read_config(adreno200_t)
 weston_read_pid(adreno200_t)
 weston_ptrace(adreno200_t)
 weston_use_fds(adreno200_t)
+gstreamer_use_fds(adreno200_t)
 
 # unconfined process
 unconfined_server_read_files(adreno200_t)

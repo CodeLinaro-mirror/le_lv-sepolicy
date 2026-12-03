@@ -122,6 +122,7 @@ libkiumd_mmap_exec_lib_file(video_driver_t)
 
 hyp_video_ptrace(video_driver_t)
 hyp_video_use_fds(video_driver_t)
+gstreamer_use_fds(video_driver_t)
 # ========== local ==========
 allow video_driver_t self:unix_dgram_socket { create connect getopt setopt };
 allow video_driver_t self:unix_stream_socket { listen };

@@ -78,6 +78,24 @@ interface(`compresmgr_rw_etc_files',`
 	allow $1 compresmgr_etc_t:file { getattr open read };
 ')
 
+######################################
+## <summary>
+##  Get the attributes of the compresmgr socket (/run/compresmgr_rm.sock).
+## </summary>
+## <param name="domain">
+##  <summary>
+##  Domain allowed.
+##  </summary>
+## </param>
+#
+interface(`compresmgr_getattr_run_sock_files',`
+    gen_require(`
+        type compresmgr_run_t;
+    ')
+
+    allow $1 compresmgr_run_t:sock_file getattr;
+')
+
 ########################################
 ## <summary>
 ##  Transition to compresmgr_t when NNP has been set.
