@@ -191,6 +191,9 @@ logging_send_syslog_msg(qcx_be_server_t)
 
 # qcx_server
 qcxserver_rw_tmpfs_files(qcx_be_server_t)
+# qcx_server <-> qcx_be_server camera unix domain sockets under /tmp/camera
+allow qcx_be_server_t qcx_server_t:unix_stream_socket connectto;
+allow qcx_server_t qcx_be_server_t:unix_stream_socket connectto;
 
 allow qcx_server_t device_t:chr_file { open read write };
 allow qcx_server_t safety_config_etc_t:file { getattr open read };
@@ -208,6 +211,7 @@ fs_manage_tmpfs_files(qcx_be_server_t)
 fs_tmpfs_filetrans(qcx_be_server_t, qcx_server_tmpfs_t, { dir file })
 manage_files_pattern(qcx_be_server_t, qcx_server_tmpfs_t, qcx_server_tmpfs_t)
 create_dirs_pattern(qcx_be_server_t, qcx_server_tmpfs_t, qcx_server_tmpfs_t)
+manage_sock_files_pattern(qcx_be_server_t, qcx_server_tmpfs_t, qcx_server_tmpfs_t)
 
 # /var
 files_manage_var_files(qcx_be_server_t)
