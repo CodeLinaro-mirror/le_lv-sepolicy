@@ -81,3 +81,21 @@ interface(`sysnet_filetrans_net_conf',`
 
     files_etc_filetrans($1, net_conf_t, file)
 ')
+
+########################################
+## <summary>
+## Allow domain to nnp_transition to ifconfig_t.
+## </summary>
+## <param name="domain">
+## <summary>
+##      Domain allowed access.
+## </summary>
+## </param>
+#
+interface(`sysnet_ifconfig_nnp_trans',`
+    gen_require(`
+        type ifconfig_t;
+    ')
+
+    allow $1 ifconfig_t:process2 nnp_transition;
+')

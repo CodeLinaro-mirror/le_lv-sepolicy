@@ -124,3 +124,4 @@ systemd_nspawn_nnp_trans(initrc_t)
 #   avc: denied { nnp_transition } comm="(machined)" tclass=process2
 #     scontext=...:initrc_t tcontext=...:systemd_machined_t
 systemd_machined_nnp_trans(initrc_t)
+sysnet_ifconfig_nnp_trans(initrc_t)
