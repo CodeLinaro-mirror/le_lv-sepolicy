@@ -256,6 +256,9 @@ allow qcx_be_server_t qcx_server_tmpfs_t:sock_file { create write unlink };
 allow qcx_be_server_t qcx_server_t:unix_stream_socket connectto;
 
 kernel_read_unlabeled_state(qcx_be_server_t)
+kernel_search_debugfs(qcx_be_server_t)
+fs_search_tracefs_dirs(qcx_be_server_t)
+fs_rw_tracefs_files(qcx_be_server_t)
 
 qcxserver_init_manage_runtime_files(qcx_be_server_t)
 qcxserver_init_write_runtime_dirs(qcx_be_server_t)

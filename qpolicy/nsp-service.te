@@ -28,6 +28,12 @@ dev_read_sysfs(nspconfig_t)
 ssrrm_rw_tmpfs_files(nspconfig_t)
 glinkserver_rw_tmpfs_files(nspconfig_t)
 glinkserver_ptrace(nspconfig_t)
+
+# nspconfig_test connects to /run/nspconfig_serv.sock created by
+# nspconfig_service, which runs as initrc_t.
+init_stream_connect_script(nspconfig_t)
+init_write_initrc_runtime_sock_files(nspconfig_t)
+
 nspdrv_mmap_rw_tmpfs_files(nspconfig_t)
 nspdrv_delete_tmpfs_files(nspconfig_t)
 nspdrv_rw_usr_config_files(nspconfig_t)

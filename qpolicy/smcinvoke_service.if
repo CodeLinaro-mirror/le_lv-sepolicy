@@ -39,3 +39,10 @@ interface(`smcinvoke_service_signull',`
     allow $1 smcinvoke_service_t:process signull;
 ')
 
+interface(`smcinvoke_write_run_sock_files',`
+    gen_require(`
+        type smcinvoke_service_run_t;
+    ')
+
+    allow $1 smcinvoke_service_run_t:sock_file { getattr write };
+')
