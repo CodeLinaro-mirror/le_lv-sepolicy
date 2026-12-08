@@ -317,3 +317,15 @@ interface(`fastrpc_rm_dgram_send',`
 
     allow $1 fastrpc_rm_t:unix_dgram_socket sendto;
 ')
+
+######################################
+## <summary>Allow init to enter the fastrpc-rm domain with NNP set.</summary>
+## <param name="domain"><summary>Source domain.</summary></param>
+#
+interface(`fastrpc_rm_nnp_trans',`
+    gen_require(`
+        type fastrpc_rm_t;
+    ')
+
+    allow $1 fastrpc_rm_t:process2 nnp_transition;
+')

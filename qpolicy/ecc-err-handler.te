@@ -65,7 +65,7 @@ allow ecc_err_handler_t self:netlink_kobject_uevent_socket { create bind read };
 allow ecc_err_handler_t self:unix_dgram_socket { create bind connect getopt setopt };
 allow ecc_err_handler_t self:udp_socket { create ioctl };
 allow ecc_err_handler_t self:process { setrlimit setsched getsched signal };
-allow ecc_err_handler_t self:capability { sys_resource sys_nice net_admin };
+allow ecc_err_handler_t self:capability { sys_resource sys_nice net_admin fsetid };
 allow ecc_err_handler_t ecc_err_handler_data_t:dir  { read open search getattr };
 allow ecc_err_handler_t ecc_err_handler_data_t:file { read open getattr };
 

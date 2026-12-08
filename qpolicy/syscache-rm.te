@@ -77,7 +77,7 @@ unconfined_signull(syscache_rm_t)
 # ========== local ==========
 allow syscache_rm_t self:unix_dgram_socket { create connect getopt setopt };
 allow syscache_rm_t self:process { setrlimit setsched getsched signal };
-allow syscache_rm_t self:capability { sys_resource sys_nice net_admin };
+allow syscache_rm_t self:capability { sys_resource sys_nice net_admin fsetid };
 
 files_tmp_file(syscache_rm_tmp_t)
 files_tmp_filetrans(syscache_rm_t, syscache_rm_tmp_t, { dir fifo_file file lnk_file })

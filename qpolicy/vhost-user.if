@@ -236,3 +236,15 @@ interface(`vhost_user_delete_vhost_dev_vm3',`
 
     delete_chr_files_pattern($1, device_t, vhost_user_device_vm3_t)
 ')
+
+######################################
+## <summary>Allow init to enter the vhost-user domain with NNP set.</summary>
+## <param name="domain"><summary>Source domain.</summary></param>
+#
+interface(`vhost_user_qti_nnp_trans',`
+    gen_require(`
+        type vhost_user_qti_t;
+    ')
+
+    allow $1 vhost_user_qti_t:process2 nnp_transition;
+')

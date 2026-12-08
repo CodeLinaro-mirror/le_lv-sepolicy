@@ -16,6 +16,7 @@ files_type(audio_pkt_log_t)
 
 init_daemon_domain(audio_service_t, audio_service_exec_t)
 files_var_filetrans(audio_service_t, audio_pkt_log_t, fifo_file, "awe_pkt_log")
+files_create_default_fifos(audio_service_t)
 manage_fifo_files_pattern(audio_service_t, audio_pkt_log_t, audio_pkt_log_t)
 
 init_rw_script_stream_sockets(audio_service_t)
@@ -103,7 +104,7 @@ dev_manage_generic_chr_files(audio_service_t)
 allow audio_service_t self:unix_dgram_socket { create connect getopt setopt };
 allow audio_service_t self:unix_stream_socket { connectto listen accept };
 allow audio_service_t self:process { setrlimit setsched ptrace getsched signull signal };
-allow audio_service_t self:capability { sys_resource sys_nice net_admin sys_ptrace dac_override dac_read_search};
+allow audio_service_t self:capability { sys_resource sys_nice net_admin sys_ptrace dac_override dac_read_search chown fsetid};
 allow audio_service_t self:tcp_socket {accept bind create listen setopt shutdown connect read write};
 allow audio_service_t initrc_t:unix_stream_socket connectto;
 
@@ -198,6 +199,7 @@ files_tmpfs_file(audio_service_tmpfs_t)
 fs_tmpfs_filetrans(audio_service_t, audio_service_tmpfs_t, { dir file })
 create_files_pattern(audio_service_t, audio_service_tmpfs_t, audio_service_tmpfs_t)
 delete_files_pattern(audio_service_t, audio_service_tmpfs_t, audio_service_tmpfs_t)
+allow audio_service_t audio_service_tmpfs_t:file setattr;
 
 audioservice_mmap_rw_tmpfs_files(audio_service_t)
 

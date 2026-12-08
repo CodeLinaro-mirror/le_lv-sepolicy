@@ -184,3 +184,15 @@ interface(`soccp_driver_stream_connectto',`
 
     allow $1 soccp_driver_t:unix_stream_socket connectto;
 ')
+
+######################################
+## <summary>Allow init to enter the soccp-driver domain with NNP set.</summary>
+## <param name="domain"><summary>Source domain.</summary></param>
+#
+interface(`soccp_driver_nnp_trans',`
+    gen_require(`
+        type soccp_driver_t;
+    ')
+
+    allow $1 soccp_driver_t:process2 nnp_transition;
+')

@@ -54,7 +54,7 @@ unconfined_use_fds(fastrpc_rm_t)
 
 # ========== local ==========
 allow fastrpc_rm_t self:unix_dgram_socket { create connect getopt setopt };
-allow fastrpc_rm_t self:capability { sys_resource sys_nice net_admin sys_ptrace dac_override };
+allow fastrpc_rm_t self:capability { sys_resource sys_nice net_admin sys_ptrace dac_override chown fsetid };
 allow fastrpc_rm_t self:process { setrlimit setsched getsched signal};
 allow fastrpc_rm_t initrc_t:unix_dgram_socket sendto;
 
@@ -127,3 +127,5 @@ manage_sock_files_pattern(fastrpc_rm_t, fastrpc_rm_run_t, fastrpc_rm_run_t)
 # binds its frpc_{rx,tx} sockets inside it. Transition the directory to
 # the same dedicated type:
 fastrpc_rm_use_ipc_run_dir(fastrpc_rm_t)
+files_read_generic_etc_files(fastrpc_rm_t)
+allow fastrpc_rm_t fastrpc_rm_tmpfs_t:file setattr;

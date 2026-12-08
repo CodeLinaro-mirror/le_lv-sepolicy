@@ -64,7 +64,7 @@ logging_dgram_send(ipp_t)
 
 # local
 allow ipp_t self:process { getsched ptrace setrlimit setsched signal signull };
-allow ipp_t self:capability { sys_resource };
+allow ipp_t self:capability { sys_resource fsetid };
 allow ipp_t self:unix_dgram_socket { create connect write };
 init_map_initrc_devpts(ipp_t)
 

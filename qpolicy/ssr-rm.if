@@ -110,3 +110,15 @@ interface(`ssrrm_tmpfs_map_files',`
 
     allow $1 ssr_rm_tmpfs_t:file mmap_exec_file_perms;
 ')
+
+########################################
+## <summary>Allow init to enter the ssr-rm domain with NNP set.</summary>
+## <param name="domain"><summary>Source domain.</summary></param>
+#
+interface(`ssr_rm_nnp_trans',`
+    gen_require(`
+        type ssr_rm_t;
+    ')
+
+    allow $1 ssr_rm_t:process2 nnp_transition;
+')

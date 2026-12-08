@@ -112,3 +112,15 @@ interface(`ssctlsrv_map_umd_ssctl_dev',`
 
     allow $1 umd_ssctl_device_t:chr_file map;
 ')
+
+########################################
+## <summary>Allow init to enter the ssctl-service domain with NNP set.</summary>
+## <param name="domain"><summary>Source domain.</summary></param>
+#
+interface(`ssctl_service_nnp_trans',`
+    gen_require(`
+        type ssctl_service_t;
+    ')
+
+    allow $1 ssctl_service_t:process2 nnp_transition;
+')

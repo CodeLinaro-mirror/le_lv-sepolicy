@@ -28,6 +28,81 @@ interface(`files_setattr_generic_runtime_sockets',`
     allow $1 var_run_t:sock_file setattr;
 ')
 
+########################################
+## <summary>Create FIFOs labeled default_t.</summary>
+## <desc>
+##  <p>This type-based permission applies to every default_t FIFO.</p>
+## </desc>
+## <param name="domain"><summary>FIFO creator domain.</summary></param>
+#
+interface(`files_create_default_fifos',`
+    gen_require(`
+        type default_t;
+    ')
+
+    allow $1 default_t:fifo_file create;
+')
+
+########################################
+## <summary>Read generic files in /etc.</summary>
+## <desc>
+##  <p>This type-based permission applies to every etc_t file.</p>
+## </desc>
+## <param name="domain"><summary>Reader domain.</summary></param>
+#
+interface(`files_read_generic_etc_files',`
+    gen_require(`
+        type etc_t;
+    ')
+
+    allow $1 etc_t:file { getattr open read };
+')
+
+########################################
+## <summary>Create directories labeled var_run_t.</summary>
+## <desc>
+##  <p>This type-based permission applies to every var_run_t directory.</p>
+## </desc>
+## <param name="domain"><summary>Directory creator domain.</summary></param>
+#
+interface(`files_create_generic_runtime_dirs',`
+    gen_require(`
+        type var_run_t;
+    ')
+
+    allow $1 var_run_t:dir create;
+')
+
+########################################
+## <summary>Access generic var_t directories for QLF client setup.</summary>
+## <desc>
+##  <p>These permissions apply to every var_t directory; SELinux does not restrict the rule by path.</p>
+## </desc>
+## <param name="domain"><summary>QLF client domain.</summary></param>
+#
+interface(`files_access_var_t_qlf_dirs',`
+    gen_require(`
+        type var_t;
+    ')
+
+    allow $1 var_t:dir { read write add_name create };
+')
+
+########################################
+## <summary>Set attributes of generic sockets under /tmp.</summary>
+## <desc>
+##  <p>This type-based permission applies to every tmp_t socket file.</p>
+## </desc>
+## <param name="domain"><summary>Socket owner domain.</summary></param>
+#
+interface(`files_setattr_generic_tmp_sockets',`
+    gen_require(`
+        type tmp_t;
+    ')
+
+    allow $1 tmp_t:sock_file setattr;
+')
+
 ##################################
 ## <summary>
 ##  Create generic files under /var.

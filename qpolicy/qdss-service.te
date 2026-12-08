@@ -74,7 +74,7 @@ qdssservice_rw_tmpfs_files(qdss_service_t)
 allow qdss_service_t self:unix_dgram_socket { create connect getopt setopt };
 allow qdss_service_t self:tcp_socket { create connect getopt setopt bind read write };
 allow qdss_service_t self:process { setrlimit setsched getsched };
-allow qdss_service_t self:capability { sys_resource sys_nice net_admin sys_ptrace };
+allow qdss_service_t self:capability { sys_resource sys_nice net_admin sys_ptrace fsetid };
 # `signull` (kill(pid,0) probe) is a distinct permission from `signal`; liblrms workers need it.
 allow qdss_service_t self:process { signal signull sigkill };
 allow qdss_service_t qdss_service_tmpfs_t:file unlink;

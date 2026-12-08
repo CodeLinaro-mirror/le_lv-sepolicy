@@ -28,7 +28,7 @@ dev_rw_l3cache_config_dev(compresmgr_t)
 
 allow compresmgr_t self:process { setrlimit setsched getsched signull signal };
 allow compresmgr_t self:unix_dgram_socket { create connect };
-allow compresmgr_t self:capability { sys_resource sys_nice net_admin};
+allow compresmgr_t self:capability { sys_resource sys_nice net_admin fsetid};
 allow compresmgr_t compresmgr_tmpfs_t:file { map open read write };
 
 #sysctl_vm_t (dir search only)

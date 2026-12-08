@@ -169,3 +169,15 @@ interface(`nsp_drv_rm_map_umd_dev',`
 
     allow $1 umd_nsp_drv_device_t:chr_file map;
 ')
+
+########################################
+## <summary>Allow init to enter the nsp-driver domain with NNP set.</summary>
+## <param name="domain"><summary>Source domain.</summary></param>
+#
+interface(`nsp_drv_nnp_trans',`
+    gen_require(`
+        type nsp_drv_t;
+    ')
+
+    allow $1 nsp_drv_t:process2 nnp_transition;
+')

@@ -5,6 +5,7 @@ policy_module(qcx, 1.0)
 
 type qcx_server_t;
 type qcx_server_exec_t;
+permissive qcx_server_t;
 type qcx_server_tmp_t;
 type qcx_server_tmpfs_t;
 type qcx_server_dev_t;
@@ -155,8 +156,9 @@ manage_sock_files_pattern(qcx_server_t, qcx_server_run_t, qcx_server_run_t)
 
 allow qcx_server_t self:process { setrlimit setsched ptrace };
 allow qcx_server_t self:unix_stream_socket { listen };
-allow qcx_server_t self:capability { sys_resource sys_nice dac_override sys_ptrace net_admin };
+allow qcx_server_t self:capability { sys_resource sys_nice dac_override sys_ptrace net_admin fsetid };
 allow qcx_server_t self:fifo_file { read write };
+files_create_generic_runtime_dirs(qcx_server_t)
 
 kernel_read_vm_overcommit_sysctl(qcx_server_t)
 
@@ -180,6 +182,7 @@ qdssservice_manage_var_dumps(qcx_server_t)
 #============= qcx_be_server =============
 
 type qcx_be_server_t;
+permissive qcx_be_server_t;
 type qcx_be_server_exec_t;
 type qcx_be_server_power_t;
 

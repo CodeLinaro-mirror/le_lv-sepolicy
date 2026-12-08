@@ -129,7 +129,6 @@ require {
     type default_t;
     type audio_service_t;
     type initrc_t;
-    type eva_auto_t;
     type qcx_server_t;
     type qcx_be_server_t;
     type mnt_t;
@@ -141,7 +140,6 @@ require {
     type sshd_t;
     type systemd_logind_t;
     
-    class process2 nnp_transition;
     class file { create getattr open read write };
     class dir { add_name search write getattr open read };
     class process { ptrace signull getsched};
@@ -153,12 +151,6 @@ require {
 #============= audio_service_t ==============
 allow audio_service_t default_t:dir { add_name search write };
 allow audio_service_t default_t:file { create getattr open read write };
-
-#============= initrc_t ==============
-allow initrc_t audio_service_t:process2 nnp_transition;
-allow initrc_t qcx_server_t:process2 nnp_transition;
-allow initrc_t qcx_be_server_t:process2 nnp_transition;
-allow initrc_t eva_auto_t:process2 nnp_transition;
 
 #============= pil_rm_t ==============
 allow pil_rm_t bin_t:dir search;
@@ -197,7 +189,6 @@ require {
     class dir { remove_name search write };
     class file { read unlink write };
     class system status;
-    class process2 nnp_transition;
     class process signull;
 }
 
@@ -215,9 +206,6 @@ allow glinkserver_t tmpfs_t:file unlink;
 
 #============= hyp_video_t ==============
 allow hyp_video_t compresmgr_etc_t:file read;
-
-#============= initrc_t ==============
-allow initrc_t diag_service_t:process2 nnp_transition;
 
 #============= qcrosvm_t ==============
 allow qcrosvm_t tmp_t:dir remove_name;

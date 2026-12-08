@@ -62,7 +62,7 @@ files_manage_var_files(pciesm_t)
 allow pciesm_t pciesm_tmpfs_t:file { map };
 allow pciesm_t self:unix_dgram_socket { getopt setopt create connect sendto write };
 allow pciesm_t self:unix_stream_socket { read write listen };
-allow pciesm_t self:capability { sys_admin sys_resource sys_nice};
+allow pciesm_t self:capability { sys_admin sys_resource sys_nice fsetid};
 allow pciesm_t self:process { getsched setsched signal };
 
 power_use_pm_register(pciesm_t, pciesm_power_t)

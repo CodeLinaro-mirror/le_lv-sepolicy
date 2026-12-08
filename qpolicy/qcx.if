@@ -241,3 +241,27 @@ interface(`qcxserver_rw_map_tmpfs_files',`
     allow $1 qcx_server_tmpfs_t:dir search;
     allow $1 qcx_server_tmpfs_t:file { open read write map getattr };
 ')
+
+######################################
+## <summary>Allow init to enter the qcx-server domain with NNP set.</summary>
+## <param name="domain"><summary>Source domain.</summary></param>
+#
+interface(`qcxserver_nnp_trans',`
+    gen_require(`
+        type qcx_server_t;
+    ')
+
+    allow $1 qcx_server_t:process2 nnp_transition;
+')
+
+######################################
+## <summary>Allow init to enter the qcx-be-server domain with NNP set.</summary>
+## <param name="domain"><summary>Source domain.</summary></param>
+#
+interface(`qcxbeserver_nnp_trans',`
+    gen_require(`
+        type qcx_be_server_t;
+    ')
+
+    allow $1 qcx_be_server_t:process2 nnp_transition;
+')

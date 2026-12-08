@@ -312,3 +312,15 @@ interface(`audioservice_map_kiumd_dev',`
 
     allow $1 kiumd_device_t:chr_file map;
 ')
+
+######################################
+## <summary>Allow init to enter the audio-service domain with NNP set.</summary>
+## <param name="domain"><summary>Source domain.</summary></param>
+#
+interface(`audioservice_nnp_trans',`
+    gen_require(`
+        type audio_service_t;
+    ')
+
+    allow $1 audio_service_t:process2 nnp_transition;
+')

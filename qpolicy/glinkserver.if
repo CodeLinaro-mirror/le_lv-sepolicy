@@ -182,3 +182,15 @@ interface(`glinkserver_map_umd_glink_dev',`
 
     allow $1 umd_glink_device_t:chr_file map;
 ')
+
+######################################
+## <summary>Allow init to enter the glinkserver domain with NNP set.</summary>
+## <param name="domain"><summary>Source domain.</summary></param>
+#
+interface(`glinkserver_nnp_trans',`
+    gen_require(`
+        type glinkserver_t;
+    ')
+
+    allow $1 glinkserver_t:process2 nnp_transition;
+')

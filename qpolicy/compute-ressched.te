@@ -39,7 +39,7 @@ dev_read_sysfs(compressch_t)
 
 allow compressch_t self:process { setrlimit setsched getsched signull signal };
 allow compressch_t self:unix_dgram_socket { create connect };
-allow compressch_t self:capability { sys_resource sys_nice chown dac_override };
+allow compressch_t self:capability { sys_resource sys_nice chown dac_override fsetid };
 userdom_map_tmp_files(compressch_t)
 
 logging_create_devlog_dev(compressch_t)

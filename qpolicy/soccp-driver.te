@@ -69,7 +69,7 @@ files_search_default(soccp_driver_t)
 allow soccp_driver_t self:unix_dgram_socket { create connect getopt setopt };
 allow soccp_driver_t self:unix_stream_socket listen;
 allow soccp_driver_t self:process { setrlimit setsched signal };
-allow soccp_driver_t self:capability { sys_resource net_admin sys_nice kill };
+allow soccp_driver_t self:capability { sys_resource net_admin sys_nice kill fsetid };
 allow soccp_driver_t self:capability dac_override;
 allow soccp_driver_t self:process getsched;
 
@@ -83,3 +83,4 @@ pilrm_use_lrm_run_dir(soccp_driver_t)
 files_runtime_file(soccp_driver_run_t)
 files_pid_filetrans(soccp_driver_t, soccp_driver_run_t, sock_file)
 manage_sock_files_pattern(soccp_driver_t, soccp_driver_run_t, soccp_driver_run_t)
+files_access_var_t_qlf_dirs(soccp_driver_t)

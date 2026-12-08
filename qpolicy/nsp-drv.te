@@ -129,7 +129,7 @@ kernel_read_vm_overcommit_sysctl(nsp_drv_t)
 allow nsp_drv_t self:unix_dgram_socket { create connect getopt setopt };
 allow nsp_drv_t self:unix_stream_socket { listen };
 allow nsp_drv_t self:process { setrlimit setsched getsched signal };
-allow nsp_drv_t self:capability { sys_resource net_admin sys_nice };
+allow nsp_drv_t self:capability { sys_resource net_admin sys_nice dac_override fsetid };
 # Allow access to safety configuration files
 files_read_safety_config_files(nsp_drv_t)
 
