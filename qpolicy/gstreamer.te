@@ -108,9 +108,9 @@ unconfined_use_fds(gstreamer_t)
 userdom_list_user_tmp(gstreamer_t)
 userdom_map_user_tmpfs_files(gstreamer_t)
 
-allow gstreamer_t self:capability { dac_override sys_admin sys_nice };
+allow gstreamer_t self:capability { dac_override net_admin sys_admin sys_nice };
 allow gstreamer_t self:fifo_file { getattr ioctl read write };
-allow gstreamer_t self:netlink_kobject_uevent_socket { bind create getattr setopt };
+allow gstreamer_t self:netlink_kobject_uevent_socket { bind create getattr getopt setopt };
 allow gstreamer_t self:process { setcap setsched signal };
 allow gstreamer_t self:unix_dgram_socket { connect create write };
 
@@ -119,6 +119,12 @@ allow gstreamer_t gstreamer_exec_t:file execute_no_trans;
 gstreamer_read_data_files(gstreamer_t)
 gstreamer_map_lib_files(gstreamer_t)
 
+allow gstreamer_t self:tcp_socket { create connect read write getattr setopt getopt bind listen accept shutdown };
+allow gstreamer_t self:udp_socket { create connect read write getattr setopt getopt bind listen accept shutdown };
+
+systemd_resolved_read_runtime(gstreamer_t)
+sysnet_tcp_connect_unreserved_ports(gstreamer_t)
+sysnet_udp_bind_node(gstreamer_t)
 
 #============= sysadm_t ==============
 dev_read_video_dev(sysadm_t)

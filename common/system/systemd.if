@@ -484,3 +484,22 @@ interface(`systemd_nspawn_ptrace',`
 
     allow $1 systemd_nspawn_t:process ptrace;
 ')
+
+########################################
+## <summary>
+##  Search systemd-resolved runtime dir and read its files.
+## </summary>
+## <param name="domain">
+##  <summary>
+##  Domain allowed access.
+##  </summary>
+## </param>
+#
+interface(`systemd_resolved_read_runtime',`
+    gen_require(`
+        type systemd_resolved_runtime_t;
+    ')
+
+    allow $1 systemd_resolved_runtime_t:dir search;
+    allow $1 systemd_resolved_runtime_t:file { getattr open read };
+')

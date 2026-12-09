@@ -81,3 +81,60 @@ interface(`sysnet_filetrans_net_conf',`
 
     files_etc_filetrans($1, net_conf_t, file)
 ')
+<<<<<<< HEAD   (19bb4e Merge 5724c50c5465c59560977e3aa8cdddb98efff041 on remote bra)
+=======
+
+########################################
+## <summary>
+## Allow domain to nnp_transition to ifconfig_t.
+## </summary>
+## <param name="domain">
+## <summary>
+##      Domain allowed access.
+## </summary>
+## </param>
+#
+interface(`sysnet_ifconfig_nnp_trans',`
+    gen_require(`
+        type ifconfig_t;
+    ')
+
+    allow $1 ifconfig_t:process2 nnp_transition;
+')
+
+########################################
+## <summary>
+##  Allow a domain to bind a UDP socket to a network node.
+## </summary>
+## <param name="domain">
+##  <summary>
+##  Domain allowed access.
+##  </summary>
+## </param>
+#
+interface(`sysnet_udp_bind_node',`
+    gen_require(`
+        type node_t;
+    ')
+
+    allow $1 node_t:udp_socket node_bind;
+')
+
+########################################
+## <summary>
+##  Allow a domain to connect TCP sockets to unreserved ports.
+## </summary>
+## <param name="domain">
+##  <summary>
+##  Domain allowed access.
+##  </summary>
+## </param>
+#
+interface(`sysnet_tcp_connect_unreserved_ports',`
+    gen_require(`
+        type unreserved_port_t;
+    ')
+
+    allow $1 unreserved_port_t:tcp_socket name_connect;
+')
+>>>>>>> CHANGE (fb3b33 lv-sepolicy: fix AVC denials for gstreamer RTSP streaming)
